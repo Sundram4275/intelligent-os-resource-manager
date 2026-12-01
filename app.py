@@ -1,3 +1,4 @@
+import os
 from flask import Flask, render_template, request, jsonify
 from backend.cpu_scheduling import schedule
 from backend.memory_management import MemoryManager
@@ -64,4 +65,4 @@ def api_deadlock():
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
-    app.run(host="0.0.0", port=port, debug=True)
+    app.run(host="0.0.0.0", port=port, debug=True)

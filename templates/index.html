@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Intelligent OS Simulator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div><div class="eyebrow">OPERATING SYSTEMS • PROJECT SIMULATOR</div><h1>Intelligent OS Resource Manager</h1><p>Explore scheduling, memory allocation and safe resource management.</p></div>
+  <div class="status"><span class="dot"></span> Simulation environment</div>
+</header>
+<main>
+  <nav class="tabs">
+    <button class="tab active" data-tab="cpu">CPU Scheduling</button>
+    <button class="tab" data-tab="memory">Memory Management</button>
+    <button class="tab" data-tab="deadlock">Deadlock Detection</button>
+  </nav>
+
+  <section id="cpu" class="panel active">
+    <div class="section-head"><div><div class="eyebrow">MODULE 01</div><h2>CPU scheduling lab</h2><p>Add processes, choose an algorithm and compare performance.</p></div><button class="btn secondary" id="sampleBtn">Load sample data</button></div>
+    <div class="card">
+      <h3>Process input</h3>
+      <div class="form-grid">
+        <label>Process ID<input id="pid" value="P1" maxlength="8"></label>
+        <label>Arrival time<input id="arrival" type="number" min="0" value="0"></label>
+        <label>Burst time<input id="burst" type="number" min="1" value="5"></label>
+        <label>Priority <span class="hint">(smaller = higher)</span><input id="priority" type="number" min="1" value="2"></label>
+      </div>
+      <div class="actions"><button class="btn" id="addProcess">＋ Add process</button><button class="btn secondary" id="clearProcesses">Clear all</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Process</th><th>Arrival</th><th>Burst</th><th>Priority</th><th></th></tr></thead><tbody id="processRows"></tbody></table></div>
+      <div class="run-controls">
+        <label>Algorithm<select id="algorithm"><option value="FCFS">First Come First Served (FCFS)</option><option value="SJF">Shortest Job First (SJF)</option><option value="SRTF">Shortest Remaining Time First (SRTF)</option><option value="ROUND_ROBIN">Round Robin</option><option value="PRIORITY">Priority (non-preemptive)</option></select></label>
+        <label>Time quantum<input id="quantum" type="number" min="1" value="2"></label>
+        <button class="btn" id="runSchedule">Run simulation →</button>
+        <button class="btn accent" id="recommend">✦ Recommend algorithm</button>
+      </div>
+      <div id="recommendation" class="recommendation hidden"></div>
+      <div id="message" class="message hidden"></div>
+    </div>
+    <div id="results" class="hidden">
+      <div class="metrics">
+        <div class="metric"><span>Average waiting time</span><strong id="avgWaiting">—</strong><small>time units</small></div>
+        <div class="metric"><span>Average turnaround</span><strong id="avgTurnaround">—</strong><small>time units</small></div>
+        <div class="metric"><span>CPU utilization</span><strong id="cpuUtil">—</strong><small>busy time / elapsed time</small></div>
+      </div>
+      <div class="card"><h3>Gantt chart <span class="hint">Each block represents CPU execution</span></h3><div id="gantt" class="gantt"></div><div id="ticks" class="ticks"></div></div>
+      <div class="card"><h3>Process performance</h3><div class="table-wrap"><table><thead><tr><th>Process</th><th>Completion</th><th>Turnaround</th><th>Waiting</th><th>Response</th></tr></thead><tbody id="resultRows"></tbody></table></div></div>
+      <div class="card chart-card"><h3>Waiting time by process</h3><canvas id="waitChart"></canvas></div>
+    </div>
+  </section>
+
+  <section id="memory" class="panel">
+    <div class="section-head"><div><div class="eyebrow">MODULE 02</div><h2>Memory management</h2><p>Allocate and release memory from a simulated 1024 MB RAM pool.</p></div></div>
+    <div class="card">
+      <div class="form-grid two"><label>Process ID<input id="memPid" placeholder="e.g. P1"></label><label>Memory required (MB)<input id="memSize" type="number" min="1" value="128"></label></div>
+      <div class="actions"><button class="btn" id="allocate">Allocate memory</button><button class="btn secondary" id="freeMemory">Release by process ID</button></div>
+      <div id="memMessage" class="message hidden"></div>
+      <div class="memory-summary"><div><span>Used</span><strong id="memUsed">0 MB</strong></div><div><span>Free</span><strong id="memFree">1024 MB</strong></div><div><span>Total</span><strong>1024 MB</strong></div></div>
+      <div class="memory-bar"><div id="memoryUsedBar"></div></div>
+      <h3>Current allocations</h3><div id="allocations" class="allocation-list"></div>
+    </div>
+  </section>
+
+  <section id="deadlock" class="panel">
+    <div class="section-head"><div><div class="eyebrow">MODULE 03</div><h2>Banker's safety check</h2><p>Check whether the resource allocation state has a safe execution sequence.</p></div></div>
+    <div class="card">
+      <div class="form-grid two"><label>Available resources <span class="hint">comma-separated</span><input id="available" value="3, 3, 2"></label><label>Processes <span class="hint">one row per process</span><input id="procCount" value="5" disabled></label></div>
+      <label>Allocation matrix <span class="hint">rows separated by semicolons</span><textarea id="allocation">0, 1, 0; 2, 0, 0; 3, 0, 2; 2, 1, 1; 0, 0, 2</textarea></label>
+      <label>Maximum demand matrix <span class="hint">rows separated by semicolons</span><textarea id="maximum">7, 5, 3; 3, 2, 2; 9, 0, 2; 2, 2, 2; 4, 3, 3</textarea></label>
+      <button class="btn" id="checkDeadlock">Check system safety →</button>
+      <div id="deadlockResult" class="message hidden"></div>
+    </div>
+  </section>
+  <footer>Educational simulator • Results are simulated and do not change your computer's actual operating system.</footer>
+</main>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body></html>
